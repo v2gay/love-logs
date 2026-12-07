@@ -1,0 +1,21 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.stepInput {
+  width: 52px;
+  height: var(--row-h);
+  color: var(--ink);
+  font: var(--type-row-value);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.stepUnit {
+  min-width: 3.2em;
+  color: var(--grey);
+  font: var(--type-note);
+  text-align: left;
+}

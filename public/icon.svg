@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A61E2"/>
+      <stop offset="1" stop-color="#5E55D6"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECEAF0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#iris)"/>
+  <!-- Concentric rings, as on the summary card -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.5">
+    <circle cx="486" cy="520" r="300" stroke-opacity="0.12"/>
+    <circle cx="486" cy="520" r="430" stroke-opacity="0.07"/>
+  </g>
+  <g id="mark">
+    <path d="M256 414C256 414 100 316 100 204C100 150 140 112 190 112C222 112 246 130 256 156C266 130 290 112 322 112C372 112 412 150 412 204C412 316 256 414 256 414Z" fill="url(#heart)"/>
+    <path d="M384 62C389 96 402 109 436 114C402 119 389 132 384 166C379 132 366 119 332 114C366 109 379 96 384 62Z" fill="#A99CF0"/>
+  </g>
+</svg>

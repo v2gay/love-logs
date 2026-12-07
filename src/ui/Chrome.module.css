@@ -1,0 +1,104 @@
+/*
+ * Bottom chrome (§4 Tab Bar): a white capsule floating 8pt above the safe area,
+ * 60pt tall, and, where a screen creates things, the iris circle to its right.
+ * No filled bar; content scrolls behind.
+ */
+
+.dock {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--tabbar-bottom) + env(safe-area-inset-bottom));
+  left: 0;
+  z-index: var(--z-chrome);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--tabbar-gap);
+  width: 100%;
+  max-width: var(--col-max);
+  padding: 0 var(--side);
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: var(--tabbar-h);
+  padding: 0 var(--sp-6);
+  background: var(--card);
+  border-radius: var(--r-full);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-tabbar);
+  pointer-events: auto;
+}
+
+.tab {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  height: 100%;
+  color: var(--grey);
+}
+
+.pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  width: 100%;
+  height: var(--tabbar-pill-h);
+  border-radius: var(--r-full);
+  font: var(--type-tab);
+  transition:
+    background var(--dur-base) var(--ease-soft),
+    color var(--dur-base) var(--ease-soft),
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.tab:active .pill {
+  transform: scale(var(--press-scale-soft));
+}
+
+.current {
+  color: var(--ink);
+}
+
+.current .pill {
+  background: var(--chip);
+  font: var(--type-tab-current);
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The one iris circle: 56pt, vertical gradient, 1pt white keyline, its own colour as shadow. */
+.fab {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--float);
+  height: var(--float);
+  color: var(--white);
+  background: var(--grad-iris);
+  border-radius: var(--r-full);
+  box-shadow:
+    var(--shadow-iris-float),
+    var(--keyline-iris);
+  pointer-events: auto;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.fab:active {
+  transform: scale(var(--press-scale));
+}

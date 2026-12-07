@@ -1,0 +1,136 @@
+/* Full-screen passcode layer: the pearl ground, a centred pad of 72pt white keys. */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lock);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  padding: calc(var(--sp-4) + env(safe-area-inset-top)) var(--side) calc(var(--sp-16) + env(safe-area-inset-bottom));
+  background: var(--grad-ground) no-repeat, var(--ground);
+  outline: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: var(--col-max);
+  min-height: var(--control-hit);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-24);
+  width: 100%;
+  max-width: 320px;
+  padding-bottom: var(--sp-24);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
+  text-align: center;
+}
+
+.mark {
+  margin-bottom: var(--sp-10);
+}
+
+.title {
+  font: var(--type-group-head);
+  letter-spacing: var(--tracking-title);
+}
+
+.hint {
+  color: var(--grey);
+  font: var(--type-subtitle);
+}
+
+.error {
+  min-height: 1.3em;
+  margin-top: calc(var(--sp-8) * -1);
+  color: var(--hue-rose);
+  font: var(--type-note);
+}
+
+.dots {
+  display: flex;
+  gap: var(--sp-16);
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1.5px var(--outline);
+  transition:
+    background var(--dur-fast) var(--ease-soft),
+    box-shadow var(--dur-fast) var(--ease-soft);
+}
+
+.dotFilled {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, var(--key));
+  gap: var(--sp-14) var(--sp-20);
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  width: var(--key);
+  height: var(--key);
+  color: var(--ink);
+  font: var(--type-key);
+  background: var(--card);
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-control);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.key:active {
+  transform: scale(var(--press-scale));
+}
+
+.key:disabled {
+  opacity: 0.6;
+}
+
+/* Delete sits in a chip-grey circle: no bare glyph on the ground, and the pad keeps ten white keys. */
+.keyGhost {
+  background: var(--chip);
+  box-shadow: none;
+}
+
+.footer {
+  min-height: var(--control-hit);
+  color: var(--grey);
+  font: var(--type-note);
+}
+
+@media (max-height: 700px) {
+  .body {
+    gap: var(--sp-16);
+  }
+
+  .mark {
+    display: none;
+  }
+
+  .keys {
+    gap: var(--sp-10) var(--sp-20);
+  }
+}

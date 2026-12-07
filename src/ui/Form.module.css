@@ -1,0 +1,99 @@
+/* White form cards: rows with a label and a control, hairlines inset 14pt (§4 Lists). */
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form > * + *::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--card-pad);
+  left: var(--card-pad);
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* Quick picks belong to the row above them: no rule between the two. */
+.form > .suggest::before {
+  content: none;
+}
+
+.row,
+.block,
+.suggest,
+.field,
+.hint {
+  position: relative;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  min-height: var(--row-h);
+  padding: 0 var(--card-pad);
+}
+
+.label {
+  flex: none;
+  color: var(--ink);
+  font: var(--type-row-label);
+}
+
+.control {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-8);
+  min-width: 0;
+  color: var(--ink);
+  font: var(--type-row-value);
+}
+
+.block {
+  padding: var(--sp-12) var(--card-pad);
+}
+
+.suggest {
+  padding: var(--sp-2) var(--card-pad) var(--sp-12);
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: var(--row-h);
+  color: var(--ink);
+  font: var(--type-row-value);
+  text-align: right;
+}
+
+.input::-webkit-date-and-time-value {
+  text-align: right;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  padding: var(--sp-14) var(--card-pad) var(--sp-4);
+  color: var(--ink);
+  font: var(--type-reading);
+}
+
+.counter {
+  padding: 0 var(--card-pad) var(--sp-10);
+  color: var(--faint);
+  font: var(--type-micro);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hint {
+  padding: var(--sp-8) var(--card-pad);
+  color: var(--grey);
+  font: var(--type-note);
+}

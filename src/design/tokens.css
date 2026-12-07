@@ -1,0 +1,354 @@
+/*
+ * Iris Keepsake — unified design tokens
+ * ─────────────────────────────────────────────────────────────────────────────
+ * The single source of truth for every colour, shadow, radius, size, type style
+ * and motion value in the app. Component CSS reads these variables and never
+ * hard-codes a colour, shadow or radius (enforced by `npm run check:tokens`).
+ *
+ * Values come from DESIGN.md (the Iris Keepsake spec, repo root). Section marks
+ * such as "§2" point back to that document. Anything the spec marks as derived,
+ * or that the spec does not define (dark theme, switch, scrim), is flagged
+ * "derived" so it is easy to review.
+ *
+ * Units: the spec is written in iOS points; 1pt = 1px here.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── 1. Accent, wash and halo — theme independent (§2) ─────────────────── */
+
+  /* Iris: the only saturated colour. At most one round element per screen. */
+  --iris: #5E55D6;
+  --iris-top: #6A61E2; /* top stop of the vertical iris gradient */
+  --iris-pale: #A99CF0; /* sparkle mark, suggested sentence, progress fills */
+
+  /* Summary wash: periwinkle (top) to mauve (bottom). The one coloured card. */
+  --wash-top: #8683BE;
+  --wash-bottom: #A183B4;
+
+  /* Pastel halo behind app-authored suggestions. */
+  --halo-pink: #F9D5E5;
+  --halo-lilac: #DCD5FB;
+  --halo-ice: #D6E8FB;
+
+  /* ── 2. Ground, surfaces and text — light theme (§2) ───────────────────── */
+
+  --ground: #F2F0F5; /* pearl: every screen that has cards */
+  --ground-top: #F8F3F4; /* pearl pink: the top of the ground fades from this */
+  --page: #FDFCFD; /* reserved: near-white reading/writing page (text directly on page) */
+  --card: #FFFFFF; /* cards, top controls, sheets, floating bars */
+  --chip: #ECEAF0; /* quiet controls inside a card, progress tracks */
+  --chip-ground: #E4E2EA; /* the same chip when it sits on the ground */
+  --hairline: #E9E7EC; /* 1pt rules inside cards */
+  --outline: #DDDAE3; /* empty outlines (not-done circle, future day) */
+  --dot-missed: #E2E0E8; /* the 7pt dot for a day with nothing recorded */
+
+  --ink: #111114; /* titles, labels, glyphs in white controls */
+  --body: #1F1F24; /* paragraphs */
+  --grey: #8A8A92; /* metadata, counts, section labels, timestamps */
+  --faint: #B9B8C0; /* chevrons, axis labels, weekday letters, inactive dots */
+  --slate: #47465E; /* text on suggestion cards */
+
+  /* Suggestion-card fill, top-left to bottom-right (§2 Halo). */
+  --halo-fill-1: #EEF3FD;
+  --halo-fill-2: #ECE7FD;
+  --halo-fill-3: #F8E6F2;
+
+  /* ── 3. Content hues — tier three, one per list glyph (§2) ─────────────── */
+
+  --hue-apricot: #F0A23A;
+  --hue-rose: #EC6F78; /* also the destructive label colour */
+  --hue-blue: #5C82C0; /* dusty blue */
+  --hue-iris: #5E55D6;
+  --hue-teal: #3FAFB8;
+  --hue-neutral: #8E8E96;
+
+  /* ── 4. Swatch pairs, top → bottom — gradient discs, squares, tiles (§2) ─ */
+
+  --swatch-day-top: #4A96E2;
+  --swatch-day-bottom: #B5DAF7;
+  --swatch-dusk-top: #7A58B0;
+  --swatch-dusk-bottom: #FFB45E;
+  --swatch-sea-top: #2F7FB8;
+  --swatch-sea-bottom: #9BD0EC;
+  --swatch-night-top: #1B1F5A;
+  --swatch-night-bottom: #7C5FAE;
+  --swatch-slate-top: #39475C;
+  --swatch-slate-bottom: #A9B8C4;
+  --swatch-dawn-top: #9FB0E6;
+  --swatch-dawn-bottom: #FFC9A6;
+  --swatch-rose-top: #F3B6C6;
+  --swatch-rose-bottom: #FBE2C6;
+  --swatch-mist-top: #C6D4D2;
+  --swatch-mist-bottom: #EEEDE6;
+
+  /* Glyph colour on a swatch: white on the saturated ones, slate on the pastel
+     Rose and Mist. Fixed in both themes because the swatches do not change. */
+  --on-swatch: #FFFFFF;
+  --on-swatch-pastel: #47465E;
+
+  /* ── 5. Chart spectrum, first slot → last slot (§2) ────────────────────── */
+
+  --chart-1: #5E55D6;
+  --chart-2: #8C78DB;
+  --chart-3: #F5A8C2;
+  --chart-4: #7DBDF2;
+  --chart-5: #F7B061;
+  --chart-6: #EB7A94;
+  --chart-7: #8C78DB;
+
+  /* ── 6. White alpha scale — type and marks on the wash, keylines (§2, §4) ─ */
+
+  --white: #FFFFFF;
+  --white-a05: rgba(255, 255, 255, 0.05); /* far concentric ring */
+  --white-a10: rgba(255, 255, 255, 0.10); /* near concentric ring, top-left glow */
+  --white-a22: rgba(255, 255, 255, 0.22); /* inner keyline of the iris circle */
+  --white-a24: rgba(255, 255, 255, 0.24); /* progress track, strip discs */
+  --white-a40: rgba(255, 255, 255, 0.40); /* outline of a not-done disc on the wash (derived) */
+  --white-a78: rgba(255, 255, 255, 0.78); /* secondary text on the wash */
+  --white-a90: rgba(255, 255, 255, 0.90); /* keyline of a suggestion card */
+
+  /* ── 7. Composed gradients ─────────────────────────────────────────────── */
+
+  --grad-ground: linear-gradient(180deg, var(--ground-top) 0, var(--ground) var(--ground-fade));
+  --grad-iris: linear-gradient(180deg, var(--iris-top), var(--iris));
+  --grad-wash: linear-gradient(180deg, var(--wash-top), var(--wash-bottom));
+  --grad-halo: linear-gradient(135deg, var(--halo-fill-1), var(--halo-fill-2), var(--halo-fill-3));
+  --grad-day: linear-gradient(180deg, var(--swatch-day-top), var(--swatch-day-bottom));
+  --grad-dusk: linear-gradient(180deg, var(--swatch-dusk-top), var(--swatch-dusk-bottom));
+  --grad-sea: linear-gradient(180deg, var(--swatch-sea-top), var(--swatch-sea-bottom));
+  --grad-night: linear-gradient(180deg, var(--swatch-night-top), var(--swatch-night-bottom));
+  --grad-slate: linear-gradient(180deg, var(--swatch-slate-top), var(--swatch-slate-bottom));
+  --grad-dawn: linear-gradient(180deg, var(--swatch-dawn-top), var(--swatch-dawn-bottom));
+  --grad-rose: linear-gradient(180deg, var(--swatch-rose-top), var(--swatch-rose-bottom));
+  --grad-mist: linear-gradient(180deg, var(--swatch-mist-top), var(--swatch-mist-bottom));
+
+  /* ── 8. Shadows — always violet-tinted, wide and faint (§6) ────────────── */
+
+  --shadow-card: 0 6px 28px rgba(58, 46, 92, 0.07), 0 1px 4px rgba(58, 46, 92, 0.03);
+  --shadow-control: 0 3px 14px rgba(58, 46, 92, 0.10);
+  --shadow-tabbar: 0 6px 28px rgba(58, 46, 92, 0.10); /* control shadow, widened (§4 Tab Bar) */
+  --shadow-wash: 0 8px 28px rgba(161, 131, 180, 0.30);
+  --shadow-iris-float: 0 8px 28px rgba(94, 85, 214, 0.42);
+  --shadow-iris-bar: 0 3px 16px rgba(94, 85, 214, 0.35); /* 38pt iris circle in the top bar */
+  --shadow-halo: 0 8px 32px rgba(140, 123, 224, 0.22);
+  --shadow-sheet: 0 -6px 44px rgba(90, 62, 140, 0.14);
+  --keyline-iris: inset 0 0 0 1px var(--white-a22); /* 1pt inner keyline on the iris circle */
+  --keyline-halo: inset 0 0 0 1.2px var(--white-a90); /* 1.2pt keyline on the suggestion card */
+
+  /* Halo blooms: blurred ellipses behind the suggestion card (§4). */
+  --halo-blur: 34px;
+  --halo-spill: 24px;
+  --halo-bloom-opacity: 1;
+
+  /* Modal backdrop for sheets that are not part of the page (derived). */
+  --scrim: rgba(40, 30, 70, 0.30);
+
+  /* ── 9. Radii (§5 Border Radius Scale) ─────────────────────────────────── */
+
+  --r-thumb: 9px;
+  --r-square: 10px; /* two-line row squares */
+  --r-picture: 13px; /* reserved: pictures inside cards */
+  --r-tile: 18px;
+  --r-card: 20px;
+  --r-suggestion: 22px;
+  --r-sheet: 34px;
+  --r-full: 9999px;
+  /* Continuous (squircle) corners where the browser supports `corner-shape` (§5). */
+  --corner-shape: squircle;
+
+  /* ── 10. Spacing and sizes (§5, §8) ────────────────────────────────────── */
+
+  --sp-2: 2px;
+  --sp-3: 3px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+
+  --side: 16px; /* screen side margin for cards */
+  --card-gap: 12px; /* between cards */
+  --feed-gap: 14px; /* between item cards in a feed */
+  --card-pad: 14px; /* inside title-led cards */
+
+  --control: 38px; /* white control circle, drawn */
+  --control-hit: 44px; /* its touch target */
+  --float: 56px; /* floating action circle */
+  --chip-circle-sm: 24px; /* on the ground */
+  --chip-circle: 30px; /* in a card / sheet */
+  --chip-h: 32px; /* chip on the ground */
+  --row-h: 52px; /* list row */
+  --row-two-line-h: 62px;
+  --row-fact-h: 48px;
+  --row-glyph-slot: 30px;
+  --row-square: 40px;
+  --quick-tile-h: 72px;
+  --tile-pad: 10px; /* small stat tile: padding and the gap after its thumbnail */
+  --disc: 20px; /* calendar disc */
+  --disc-today: 27px; /* calendar today ring */
+  --disc-strip: 26px; /* wash progress strip */
+  --tabbar-h: 60px;
+  --tabbar-pill-h: 48px;
+  --tabbar-bottom: 8px; /* above the safe area */
+  --tabbar-gap: 12px; /* between the capsule and the iris circle */
+  --key: 72px; /* passcode key */
+  --col-max: 560px; /* single card column on wide screens */
+  --ground-fade: 460px;
+  --wash-h: 140px;
+  --wash-h-strip: 164px;
+  --chart-h: 64px; /* plot height of the small chart */
+  --chart-h-tall: 120px; /* plot height of the many-slot chart */
+  --calendar-row-h: 30px;
+
+  /* ── 11. Typography (§3) ───────────────────────────────────────────────── */
+
+  /* SF Pro on Apple devices; PingFang SC covers Chinese. No rounded, serif or
+     mono faces anywhere. System families only: SF Pro cannot be redistributed. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC",
+    "Microsoft YaHei", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --tracking-hero: -1.5px;
+  --tracking-title: -0.5px;
+  --lh-body: 1.35; /* card body: +2.5pt leading */
+  --lh-reading: 1.4; /* reading body: +3pt leading */
+
+  --type-hero: 700 58px/1 var(--font-sans);
+  --type-title: 700 31px/1.15 var(--font-sans);
+  --type-side-figure: 700 21px/1.15 var(--font-sans);
+  --type-suggestion: 600 19px/1.3 var(--font-sans);
+  --type-group-head: 700 18px/1.2 var(--font-sans);
+  --type-item-title: 600 16.5px/1.25 var(--font-sans);
+  --type-row-label: 400 16.5px/1.25 var(--font-sans);
+  --type-row-value: 400 16px/1.25 var(--font-sans);
+  --type-row-title: 600 16px/1.25 var(--font-sans);
+  --type-reading: 400 16px/var(--lh-reading) var(--font-sans);
+  --type-card-body: 400 15px/var(--lh-body) var(--font-sans);
+  --type-section-label: 600 15px/1.2 var(--font-sans);
+  --type-unit-strong: 600 15px/1.2 var(--font-sans);
+  --type-unit-soft: 500 13px/1.2 var(--font-sans);
+  --type-subtitle: 400 14px/1.3 var(--font-sans);
+  --type-eyebrow: 600 13.5px/1.2 var(--font-sans);
+  --type-note: 400 13px/1.3 var(--font-sans);
+  --type-note-soft: 400 12.5px/1.3 var(--font-sans);
+  --type-side-label: 500 12.5px/1.2 var(--font-sans);
+  --type-micro: 500 11px/1.2 var(--font-sans);
+  --type-micro-strong: 600 11px/1.2 var(--font-sans);
+  --type-strip: 500 11.5px/1.2 var(--font-sans);
+  --type-chip: 600 14px/1.2 var(--font-sans);
+  --type-chip-quiet: 500 14px/1.2 var(--font-sans);
+  --type-tab: 500 10.5px/1.2 var(--font-sans);
+  --type-tab-current: 600 10.5px/1.2 var(--font-sans);
+  --type-tile-label: 500 13px/1.2 var(--font-sans);
+  --type-tile-caption: 400 12px/1.2 var(--font-sans);
+  --type-tile-name: 600 15px/1.2 var(--font-sans);
+  --type-key: 400 30px/1 var(--font-sans); /* passcode digit (derived) */
+
+  /* ── 12. Motion — gentle springs, 250–350ms (§6) ───────────────────────── */
+
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --ease-soft: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-shake: 420ms; /* wrong passcode */
+  --stagger-card: 45ms; /* each card enters this much after the one above */
+  --stagger-bar: 18ms; /* each chart bar grows this much after the one before */
+  --rise: 8px; /* cards fade and rise this far */
+  --press-scale: 0.94; /* floating circle on press */
+  --press-scale-soft: 0.985; /* cards and rows on press (derived) */
+
+  /* ── 13. Layers ────────────────────────────────────────────────────────── */
+
+  /* A sheet may open over the passcode screen ("Forgot Passcode?"), so it ranks above it. */
+  --z-bar: 10;
+  --z-chrome: 20;
+  --z-lock: 40;
+  --z-sheet: 50;
+  --z-toast: 60;
+
+  /* ── 14. Focus ─────────────────────────────────────────────────────────── */
+
+  --focus-ring: var(--iris-pale);
+}
+
+/* ── Device classes (§8): fixed type and control sizes, flexible containers ── */
+
+@media (max-width: 389px) {
+  :root {
+    --wash-h: 126px;
+    --wash-h-strip: 152px;
+    --chart-h: 62px;
+    --chart-h-tall: 104px;
+    --calendar-row-h: 26px;
+    --row-h: 48px;
+    --tile-pad: 8px; /* keeps "Adventurous" on one line in a tile at 375pt */
+  }
+}
+
+@media (min-width: 420px) {
+  :root {
+    --wash-h: 146px;
+    --wash-h-strip: 168px;
+    --chart-h-tall: 150px;
+    --row-h: 56px;
+  }
+}
+
+/* ── Dark theme — derived, not in the reference (§2 Semantic) ─────────────────
+ * The spec fixes four values: ground #0E0D12, cards #1C1B22 without shadows,
+ * ink #F4F3F7, grey #A3A2AC. Iris and the wash are unchanged. Everything else
+ * below is derived from those four so the hierarchy survives. */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ground: #0E0D12;
+  --ground-top: #14121A; /* derived: a breath of lift at the top */
+  --page: #0E0D12;
+  --card: #1C1B22;
+  --chip: #2A2933;
+  --chip-ground: #25242D;
+  --hairline: #2B2A33;
+  --outline: #3A3943;
+  --dot-missed: #2E2D37;
+
+  --ink: #F4F3F7;
+  --body: #E6E5EC;
+  --grey: #A3A2AC;
+  --faint: #6F6E79;
+  --slate: #E1DEF2;
+
+  --halo-fill-1: #23253A;
+  --halo-fill-2: #28223F;
+  --halo-fill-3: #34223A;
+  --halo-bloom-opacity: 0.35; /* pastel blooms would glare on the dark ground */
+
+  /* Cards sit without shadows in the dark theme. The coloured shadows of the
+     wash and the iris circle are unchanged: a coloured element casts its colour. */
+  --shadow-card: none;
+  --shadow-control: none;
+  --shadow-tabbar: 0 6px 28px rgba(0, 0, 0, 0.45);
+  --shadow-halo: 0 8px 32px rgba(140, 123, 224, 0.18);
+  --shadow-sheet: 0 -6px 44px rgba(0, 0, 0, 0.55);
+  --keyline-halo: inset 0 0 0 1.2px var(--white-a10);
+
+  --scrim: rgba(0, 0, 0, 0.55);
+}
+
+/* ── Chinese (§3): no negative tracking, looser paragraphs, smaller suggestion ─ */
+
+:lang(zh) {
+  --tracking-hero: 0;
+  --tracking-title: 0;
+  --lh-body: 1.5;
+  --lh-reading: 1.6;
+  --type-suggestion: 600 17px/1.5 var(--font-sans);
+}
