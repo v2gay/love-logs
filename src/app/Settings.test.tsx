@@ -7,6 +7,7 @@ import type { Entry } from '../domain/types';
 import { paths } from '../router';
 import { STORAGE_KEY, type KeyValueStorage } from '../state/persistence';
 import { setSystemDark } from '../test/setup';
+import { captureDownloads } from '../test/downloads';
 import { local, makeEntry } from '../test/factories';
 import { NOW, enterPin, renderApp } from '../test/app';
 
@@ -374,23 +375,6 @@ function hideDocument(hidden: boolean) {
 }
 
 describe('data', () => {
-  function captureDownloads() {
-    const blobs = new Map<string, Blob>();
-    const saved: Array<{ name: string; blob: Blob | undefined }> = [];
-    let count = 0;
-    URL.createObjectURL = vi.fn((blob: Blob) => {
-      count += 1;
-      const url = `blob:love-logs/${count}`;
-      blobs.set(url, blob);
-      return url;
-    });
-    URL.revokeObjectURL = vi.fn();
-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function click(this: HTMLAnchorElement) {
-      saved.push({ name: this.download, blob: blobs.get(this.href) });
-    });
-    return saved;
-  }
-
   it('exports a backup file with every entry and nothing else', async () => {
     const saved = captureDownloads();
     const { user } = renderApp({ entries, settings: { lock: await createLockRecord('1357'), autoLockSec: 60 }, hash: paths.settings });

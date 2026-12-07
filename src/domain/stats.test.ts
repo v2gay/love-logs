@@ -262,8 +262,8 @@ describe('periodOfHour', () => {
   it.each([
     [4, 'night'],
     [5, 'morning'],
-    [10, 'morning'],
-    [11, 'afternoon'],
+    [11, 'morning'],
+    [12, 'afternoon'],
     [16, 'afternoon'],
     [17, 'evening'],
     [21, 'evening'],

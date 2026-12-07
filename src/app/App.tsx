@@ -7,7 +7,7 @@ import { LockScreen } from '../screens/LockScreen';
 import { MissingEntry } from '../screens/MissingEntry';
 import { Settings } from '../screens/Settings';
 import { Timeline } from '../screens/Timeline';
-import { I18nProvider, resolveLocale, useI18n } from '../i18n';
+import { I18nProvider, resolveLocale, useBrowserLanguages, useI18n } from '../i18n';
 import { navigate, paths, useLinkInterception, useRoute, useScrollRestoration } from '../router';
 import { StoreProvider, useEntries, useSettings, useStore } from '../state/context';
 import type { Store } from '../state/store';
@@ -48,7 +48,8 @@ export function App({ store, now = realClock }: AppProps) {
 function Localized({ children }: { children: ReactNode }) {
   const { language, theme } = useSettings();
   useTheme(theme);
-  const locale = resolveLocale(language, navigator.languages.length > 0 ? navigator.languages : [navigator.language]);
+  const languages = useBrowserLanguages();
+  const locale = resolveLocale(language, languages);
   return <I18nProvider locale={locale}>{children}</I18nProvider>;
 }
 

@@ -237,9 +237,10 @@ export function calendarMonth(
 
 export type Period = 'morning' | 'afternoon' | 'evening' | 'night';
 
+/** Morning is before noon, afternoon starts at 12:00: "Good Afternoon" never greets 11:30. */
 export function periodOfHour(hour: number): Period {
-  if (hour >= 5 && hour < 11) return 'morning';
-  if (hour >= 11 && hour < 17) return 'afternoon';
+  if (hour >= 5 && hour < 12) return 'morning';
+  if (hour >= 12 && hour < 17) return 'afternoon';
   if (hour >= 17 && hour < 22) return 'evening';
   return 'night';
 }

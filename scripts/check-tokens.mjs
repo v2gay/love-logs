@@ -12,7 +12,7 @@
  *     z-index with a literal where a token exists
  *   - `var(--x)` names a custom property that is defined nowhere
  *   - a dark, zh or breakpoint override targets a token the base :root lacks
- *   - the theme-color meta or the manifest colours differ from `--ground`
+ *   - the theme-color meta or the colours of any web manifest differ from `--ground`
  *   - icon.svg uses a hex value that is not in tokens.css
  * and only warns about tokens that nothing uses.
  */
@@ -236,9 +236,12 @@ const sameColor = (left, right) => left?.toLowerCase() === right?.toLowerCase();
 if (!ground) fail(TOKENS, 1, 'the base :root has no --ground');
 else {
   if (!sameColor(themeColor, ground)) fail('index.html', 1, `theme-color is ${themeColor}, --ground is ${ground}`);
-  const manifest = JSON.parse(read('public/manifest.webmanifest'));
-  for (const key of ['background_color', 'theme_color']) {
-    if (!sameColor(manifest[key], ground)) fail('public/manifest.webmanifest', 1, `${key} is ${manifest[key]}, --ground is ${ground}`);
+  // One manifest per language, so the installed app is named in the person's language.
+  for (const name of readdirSync(join(root, 'public')).filter((file) => file.endsWith('.webmanifest'))) {
+    const manifest = JSON.parse(read(`public/${name}`));
+    for (const key of ['background_color', 'theme_color']) {
+      if (!sameColor(manifest[key], ground)) fail(`public/${name}`, 1, `${key} is ${manifest[key]}, --ground is ${ground}`);
+    }
   }
 }
 

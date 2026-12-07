@@ -7,6 +7,7 @@ import type { MessageKey } from './en';
 export const zhCN: Record<MessageKey, string> = {
   'app.name': '爱的记录',
   'app.tagline': '只属于你的私密日记',
+  'app.description': '记录亲密时刻的私密日记，所有内容只保存在这台设备上。',
 
   'common.cancel': '取消',
   'common.back': '返回',
@@ -28,12 +29,12 @@ export const zhCN: Record<MessageKey, string> = {
   'mood.playful': '俏皮',
   'mood.passionate': '热烈',
   'mood.relaxed': '放松',
-  'mood.adventurous': '尝新',
+  'mood.adventurous': '探索',
   'mood.cozy': '温馨',
 
-  'period.morning': '清晨',
-  'period.afternoon': '午后',
-  'period.evening': '傍晚',
+  'period.morning': '早上',
+  'period.afternoon': '下午',
+  'period.evening': '晚上',
   'period.night': '深夜',
 
   'protection.used': '已使用',
@@ -108,7 +109,7 @@ export const zhCN: Record<MessageKey, string> = {
   'insights.calendar.prev': '上个月',
   'insights.calendar.next': '下个月',
   'insights.hours.title': '发生的时段',
-  'insights.hours.note': '多在 {time} 前后',
+  'insights.hours.note': '多在 {time}前后',
   'insights.hours.empty': '暂无规律',
   'insights.hours.aria': '按时段统计的记录数',
   'insights.weekdays.title': '按星期',
@@ -127,8 +128,8 @@ export const zhCN: Record<MessageKey, string> = {
   'insights.protection.title': '安全措施',
   'insights.protection.note': '{total} 次中使用 {n} 次',
   'insights.suggestion.needMore': '再记录 {n} 次，规律就会慢慢浮现。',
-  'insights.suggestion.topSlot': '你们的亲密时刻大多发生在{weekday}{period}。',
-  'insights.suggestion.topPeriod': '你们的亲密时刻多在{period}。',
+  'insights.suggestion.topSlot': '你的亲密时刻大多发生在{weekday}{period}。',
+  'insights.suggestion.topPeriod': '你的亲密时刻多在{period}。',
   'insights.suggestion.caption': '基于 {count}',
 
   'editor.new': '新记录',
@@ -219,6 +220,17 @@ export const zhCN: Record<MessageKey, string> = {
   'settings.storage': '存储位置',
   'settings.storage.value': '仅本设备',
   'settings.notPersisted': '无法保存到这台设备，请尽快导出备份。',
+
+  // CSV 导出的表头，每个 `CsvColumn` 对应一项。
+  'csv.date': '日期',
+  'csv.time': '时间',
+  'csv.duration': '时长（分钟）',
+  'csv.rating': '评分',
+  'csv.mood': '心情',
+  'csv.protection': '安全措施',
+  'csv.place': '地点',
+  'csv.partner': '伴侣',
+  'csv.note': '备注',
 
   'lock.prompt': '输入密码',
   'lock.wrong': '密码错误，请重试。',

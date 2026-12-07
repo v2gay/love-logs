@@ -14,6 +14,8 @@ interface RenderAppOptions {
   /** Where the app opens, e.g. `#/timeline`. */
   hash?: string;
   storage?: KeyValueStorage;
+  /** What time it is; `NOW` unless a test cares about the hour. */
+  now?: Date;
 }
 
 export interface RenderedApp {
@@ -26,14 +28,20 @@ export interface RenderedApp {
  * Mounts the whole app on an in-memory store at a pinned time, inside a `#root`
  * element like the real page has (modal layers make it inert).
  */
-export function renderApp({ entries = [], settings = {}, hash = '#/', storage }: RenderAppOptions = {}): RenderedApp {
+export function renderApp({
+  entries = [],
+  settings = {},
+  hash = '#/',
+  storage,
+  now = NOW,
+}: RenderAppOptions = {}): RenderedApp {
   const backing =
     storage ??
     createMemoryStorage({
       [STORAGE_KEY]: JSON.stringify({ version: 1, entries, settings: { ...DEFAULT_SETTINGS, ...settings } }),
     });
   let nextId = 0;
-  const store = createStore(backing, { now: () => NOW, makeId: () => `new-${++nextId}` });
+  const store = createStore(backing, { now: () => now, makeId: () => `new-${++nextId}` });
 
   window.history.replaceState({ idx: 0 }, '', hash);
   const root = document.createElement('div');
@@ -41,7 +49,7 @@ export function renderApp({ entries = [], settings = {}, hash = '#/', storage }:
   document.body.append(root);
 
   const user = userEvent.setup();
-  render(<App store={store} now={() => NOW} />, { container: root });
+  render(<App store={store} now={() => now} />, { container: root });
   return { store, storage: backing, user };
 }
 

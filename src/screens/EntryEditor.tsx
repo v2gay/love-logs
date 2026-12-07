@@ -19,7 +19,16 @@ import { goBack, paths } from '../router';
 import { useEntries, useStore } from '../state/context';
 import { RatingPicker } from '../ui/Charts';
 import { Chip, ChipCircle, Chips, ControlCircle } from '../ui/Controls';
-import { FormBlock, FormCard, FormHint, FormInput, FormRow, FormSuggest, FormTextarea } from '../ui/Form';
+import {
+  DateTimeField,
+  FormBlock,
+  FormCard,
+  FormHint,
+  FormInput,
+  FormRow,
+  FormSuggest,
+  FormTextarea,
+} from '../ui/Form';
 import { stepDuration, parseDuration } from '../ui/duration';
 import { Screen, ScreenTitle, SectionLabel, Stack, TopBar, rise } from '../ui/Layout';
 import { useSheet } from '../ui/Sheet';
@@ -149,12 +158,11 @@ export function EntryEditor({ entry, preset = {} }: { entry?: Entry; preset?: Ed
       <Stack>
         <FormCard {...rise(0)}>
           <FormRow label={t('editor.when')} htmlFor={ids.when}>
-            <FormInput
+            <DateTimeField
               id={ids.when}
-              type="datetime-local"
               value={form.when}
-              onChange={(event) => set('when', event.target.value)}
-              required
+              display={date ? i18n.dateTime(date) : '—'}
+              onChange={(value) => set('when', value)}
             />
           </FormRow>
           {isFuture ? <FormHint>{t('editor.when.future')}</FormHint> : null}

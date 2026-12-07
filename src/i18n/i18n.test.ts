@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { LANGUAGE_PREFERENCES, LOCALES } from '../domain/types';
 import { en, type MessageKey } from './en';
 import { createTranslator, detectLocale, interpolate, resolveLocale } from './translator';
 import { zhCN } from './zh-CN';
@@ -107,6 +108,26 @@ describe('locale choice', () => {
   });
 });
 
+describe('supported languages', () => {
+  it.each(LOCALES)('%s is reachable from the browser list, the preference and the picker', (locale) => {
+    expect(createTranslator(locale).locale).toBe(locale);
+    expect(detectLocale([locale])).toBe(locale);
+    expect(resolveLocale(locale, ['fr-FR'])).toBe(locale);
+    expect(keys).toContain(`settings.language.${locale}`);
+  });
+
+  it('names every choice the picker offers', () => {
+    for (const preference of LANGUAGE_PREFERENCES) expect(keys).toContain(`settings.language.${preference}`);
+  });
+
+  it('calls each language by its own name, whichever language the app is in', () => {
+    // Someone who landed in the wrong language must still be able to find theirs.
+    for (const locale of LOCALES) {
+      expect(zhCN[`settings.language.${locale}`], locale).toBe(en[`settings.language.${locale}`]);
+    }
+  });
+});
+
 describe('translator', () => {
   const english = createTranslator('en');
   const chinese = createTranslator('zh-CN');
@@ -132,6 +153,12 @@ describe('translator', () => {
     expect(chinese.weekdayNarrow(0)).toBe('日');
   });
 
+  it('writes a complete moment for the entry form', () => {
+    const evening = new Date(2026, 11, 7, 21, 30);
+    expect(plain(english.dateTime(evening))).toBe('Mon, Dec 7, 2026, 9:30 PM');
+    expect(chinese.dateTime(evening)).toBe('2026年12月7日周一 21:30');
+  });
+
   it('writes the line above a root title', () => {
     expect(english.dateLine(noon)).toBe('Monday, December 7');
     expect(chinese.dateLine(noon)).toBe('12月7日星期一');
@@ -148,6 +175,14 @@ describe('translator', () => {
     expect(english.day(at(7), noon)).toBe('Today');
     expect(english.day(at(6), noon)).toBe('Yesterday');
     expect(chinese.day(at(6), noon)).toBe('昨天');
+  });
+
+  it('names a month on its own in each language\'s usual way', () => {
+    const december = new Date(2026, 11, 7);
+    expect(english.month(december)).toBe('December');
+    expect(chinese.month(december)).toBe('12月');
+    expect(english.monthYear(december)).toBe('December 2026');
+    expect(chinese.monthYear(december)).toBe('2026年12月');
   });
 
   it('formats chart axis labels', () => {

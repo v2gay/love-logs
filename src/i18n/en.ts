@@ -8,6 +8,7 @@
 export const en = {
   'app.name': 'Love Logs',
   'app.tagline': 'A private journal for tender moments',
+  'app.description': 'A private journal for intimate moments. Everything stays on this device.',
 
   'common.cancel': 'Cancel',
   'common.back': 'Back',
@@ -221,6 +222,17 @@ export const en = {
   'settings.storage': 'Storage',
   'settings.storage.value': 'This Device Only',
   'settings.notPersisted': "Couldn't save to this device. Export a backup soon.",
+
+  // The header row of the CSV export; one key per `CsvColumn`.
+  'csv.date': 'Date',
+  'csv.time': 'Time',
+  'csv.duration': 'Duration (min)',
+  'csv.rating': 'Rating',
+  'csv.mood': 'Mood',
+  'csv.protection': 'Protection',
+  'csv.place': 'Place',
+  'csv.partner': 'Partner',
+  'csv.note': 'Note',
 
   'lock.prompt': 'Enter your passcode',
   'lock.wrong': 'Incorrect passcode. Try again.',

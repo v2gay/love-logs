@@ -32,8 +32,13 @@ export const MAX_PARTNER_LENGTH = 30;
 export const MAX_NOTE_LENGTH = 2000;
 
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type LanguagePreference = 'auto' | 'zh-CN' | 'en';
-export type Locale = 'zh-CN' | 'en';
+/** The languages the interface is written in, in the order the language picker lists them. */
+export const LOCALES = ['zh-CN', 'en'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+/** "auto" follows the browser's language list; otherwise one fixed locale. */
+export const LANGUAGE_PREFERENCES = ['auto', ...LOCALES] as const;
+export type LanguagePreference = (typeof LANGUAGE_PREFERENCES)[number];
 
 export const AUTO_LOCK_OPTIONS = [0, 30, 60, 300] as const;
 export type AutoLockSeconds = (typeof AUTO_LOCK_OPTIONS)[number];

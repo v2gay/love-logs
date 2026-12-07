@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { local, makeEntry } from '../test/factories';
-import { csvField, entriesToCsv } from './csv';
+import { CSV_COLUMNS, PLAIN_CSV_LABELS, csvField, entriesToCsv, type CsvLabels } from './csv';
 
 describe('csvField', () => {
   it('leaves plain values alone', () => {
@@ -55,5 +55,35 @@ describe('entriesToCsv', () => {
   it('guards free text against formula injection', () => {
     const csv = entriesToCsv([makeEntry(local(2026, 12, 5), { note: '=HYPERLINK("http://x")' })]);
     expect(csv).toContain(`"'=HYPERLINK(""http://x"")"`);
+  });
+
+  describe('in a language', () => {
+    const labels: CsvLabels = {
+      column: (column) => `列:${column}`,
+      mood: (mood) => `心情:${mood}`,
+      protection: (protection) => `措施:${protection}`,
+    };
+
+    it('words the header, the mood and the protection with the given labels', () => {
+      const csv = entriesToCsv(
+        [makeEntry(local(2026, 12, 5, 22, 30), { mood: 'cozy', protection: 'used', durationMin: 40, place: '家' })],
+        labels,
+      );
+      const [header, row] = csv.replace('\uFEFF', '').split('\r\n');
+      expect(header).toBe(CSV_COLUMNS.map((column) => `列:${column}`).join(','));
+      expect(row).toBe('2026-12-05,22:30,40,,心情:cozy,措施:used,家,,');
+    });
+
+    it('leaves an unset protection empty rather than naming it', () => {
+      const csv = entriesToCsv([makeEntry(local(2026, 12, 5, 22, 30), { protection: null })], labels);
+      expect(csv).toContain('2026-12-05,22:30,,,心情:tender,,,,');
+    });
+
+    it('keeps the plain identifiers by default', () => {
+      expect(PLAIN_CSV_LABELS.column('duration')).toBe('duration_min');
+      expect(CSV_COLUMNS.map((column) => PLAIN_CSV_LABELS.column(column)).join(',')).toBe(
+        'date,time,duration_min,rating,mood,protection,place,partner,note',
+      );
+    });
   });
 });

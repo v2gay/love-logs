@@ -2,9 +2,10 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import { useNow } from '../app/clock';
 import { downloadTextFile, readTextFile } from '../app/files';
 import { exportFileName, parseBackup, serializeBackup } from '../domain/backup';
-import { entriesToCsv } from '../domain/csv';
+import { entriesToCsv, type CsvLabels } from '../domain/csv';
 import {
   AUTO_LOCK_OPTIONS,
+  LANGUAGE_PREFERENCES,
   type AutoLockSeconds,
   type LanguagePreference,
   type ThemePreference,
@@ -19,7 +20,6 @@ import { useToast } from '../ui/Toast';
 import { PinFlow, type PinFlowKind } from './PinFlow';
 
 const THEMES: readonly ThemePreference[] = ['system', 'light', 'dark'];
-const LANGUAGES: readonly LanguagePreference[] = ['auto', 'zh-CN', 'en'];
 
 export function Settings() {
   const i18n = useI18n();
@@ -68,7 +68,13 @@ export function Settings() {
   };
 
   const exportCsv = () => {
-    downloadTextFile(exportFileName(now, 'csv'), entriesToCsv(entries), 'text/csv;charset=utf-8');
+    // The header and the mood and protection columns are written in the app's language.
+    const labels: CsvLabels = {
+      column: (column) => t(`csv.${column}`),
+      mood: (mood) => t(`mood.${mood}`),
+      protection: (protection) => t(`protection.${protection}`),
+    };
+    downloadTextFile(exportFileName(now, 'csv'), entriesToCsv(entries, labels), 'text/csv;charset=utf-8');
     toast.show(t('settings.exportedCsv'));
   };
 
@@ -188,7 +194,7 @@ export function Settings() {
             onClick={() =>
               pick<LanguagePreference>(
                 t('settings.language'),
-                LANGUAGES.map((value) => ({ value, label: t(`settings.language.${value}`) })),
+                LANGUAGE_PREFERENCES.map((value) => ({ value, label: t(`settings.language.${value}`) })),
                 settings.language,
                 (language) => store.updateSettings({ language }),
               )

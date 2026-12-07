@@ -1,6 +1,7 @@
 import {
   AUTO_LOCK_OPTIONS,
   DEFAULT_SETTINGS,
+  LANGUAGE_PREFERENCES,
   MAX_DURATION_MIN,
   MAX_NOTE_LENGTH,
   MAX_PARTNER_LENGTH,
@@ -79,7 +80,6 @@ export function sanitizeEntry(raw: unknown): Entry | null {
 }
 
 const THEMES: readonly ThemePreference[] = ['system', 'light', 'dark'];
-const LANGUAGES: readonly LanguagePreference[] = ['auto', 'zh-CN', 'en'];
 
 export function sanitizeSettings(raw: unknown): Settings {
   if (!isRecord(raw)) return { ...DEFAULT_SETTINGS };
@@ -89,7 +89,7 @@ export function sanitizeSettings(raw: unknown): Settings {
       : null;
   return {
     theme: THEMES.includes(raw.theme as ThemePreference) ? (raw.theme as ThemePreference) : DEFAULT_SETTINGS.theme,
-    language: LANGUAGES.includes(raw.language as LanguagePreference)
+    language: (LANGUAGE_PREFERENCES as readonly unknown[]).includes(raw.language)
       ? (raw.language as LanguagePreference)
       : DEFAULT_SETTINGS.language,
     hideNotes: typeof raw.hideNotes === 'boolean' ? raw.hideNotes : DEFAULT_SETTINGS.hideNotes,

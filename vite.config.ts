@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vitest/config';
 
@@ -7,15 +7,11 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
   version: string;
 };
 
-/** Files from `public/` that the offline shell needs besides the bundle. */
-const PUBLIC_SHELL_FILES = [
-  'manifest.webmanifest',
-  'icon.svg',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png',
-  'apple-touch-icon.png',
-];
+/**
+ * Everything in `public/` (the icons and one manifest per language) belongs to
+ * the offline shell, so a new language's manifest is cached without a list to update.
+ */
+const PUBLIC_SHELL_FILES = readdirSync(new URL('./public/', import.meta.url)).sort();
 
 /**
  * Emits `sw.js` from `scripts/sw.template.js`, filled in with this build's file
