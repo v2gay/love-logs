@@ -43,7 +43,29 @@ const ROWS = [
   [8, 29, 23, 15, 'relaxed', 31, 4, 'used', 'Home', 'Alex', ''],
 ];
 
-export function seedEntries() {
+/** The words a person typed, as the demo journal would have them in Chinese. */
+const CHINESE = {
+  Home: '家',
+  Cabin: '山间木屋',
+  Hotel: '酒店',
+  Lisbon: '里斯本',
+  Alex: '小林',
+  'Slow Sunday, no alarms, coffee in bed.': '慢悠悠的周日，没有闹钟，在床上喝咖啡。',
+  'Candles, the old playlist, and nowhere to be.': '蜡烛，老歌单，哪儿也不用去。',
+  'A pillow fight that turned into something else.': '一场枕头大战，不知不觉变了味。',
+  'Snow outside, fire inside.': '窗外飘雪，屋里生火。',
+  'The best night of the trip.': '这趟旅行最棒的一晚。',
+  'Tried something new. Laughed a lot.': '试了点新花样，笑了好久。',
+  'After the concert.': '演唱会之后。',
+  'Anniversary dinner, then slow dancing in the room.': '纪念日晚餐，回到房间慢慢跳舞。',
+  'The costumes were a bad idea. Great night.': '戏服是个糟糕的主意，但这一晚很棒。',
+  'Rooftop view, new city, new ideas.': '天台风景，陌生的城市，新的点子。',
+  'First night in Lisbon.': '在里斯本的第一晚。',
+};
+
+/** `language` is 'en' or 'zh-CN': the demo journal is written in the one the app is shown in. */
+export function seedEntries(language = 'en') {
+  const say = (text) => (language === 'zh-CN' ? (CHINESE[text] ?? text) : text);
   return ROWS.map(([month, day, hour, minute, mood, durationMin, rating, protection, place, partner, note], index) => {
     const at = new Date(Date.UTC(2026, month - 1, day, hour, minute)).toISOString();
     return {
@@ -53,9 +75,9 @@ export function seedEntries() {
       durationMin,
       rating,
       protection,
-      place,
-      partner,
-      note,
+      place: say(place),
+      partner: say(partner),
+      note: say(note),
       createdAt: at,
       updatedAt: at,
     };

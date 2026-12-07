@@ -1,7 +1,8 @@
 /**
  * Takes mobile screenshots of the built app (run `npm run build` first).
  *
- *   npm run screenshots                  the gallery into docs/screenshots, plus overview.png
+ *   npm run screenshots                  the gallery into docs/screenshots, plus overview.png and
+ *                                        overview-zh.png (the same screens in Chinese)
  *   node scripts/screenshots.mjs --all   also the dark, Chinese, small-phone and tablet checks
  *   node scripts/screenshots.mjs home    only the named shots
  *   node scripts/screenshots.mjs --out /some/dir
@@ -10,8 +11,9 @@
  * (set CHROME_PATH if it is not at a common location), seeds localStorage with
  * demo data, and pins the clock and time zone so the images are reproducible.
  */
-import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import http from 'node:http';
+import { tmpdir } from 'node:os';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
@@ -31,6 +33,8 @@ if (!existsSync(join(dist, 'index.html'))) {
   process.exit(1);
 }
 mkdirSync(outDir, { recursive: true });
+// The Chinese screens only exist to build overview-zh.png, so they are kept out of docs/.
+const scratchDir = mkdtempSync(join(tmpdir(), 'love-logs-shots-'));
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -48,6 +52,7 @@ if (!executablePath) {
 // ── shots ───────────────────────────────────────────────────────────────────
 
 const entries = seedEntries();
+const entriesZh = seedEntries('zh-CN');
 const ZH = { language: 'zh-CN' };
 const DARK = { theme: 'dark' };
 
@@ -55,7 +60,8 @@ const DARK = { theme: 'dark' };
  * name: file name; hash: where to go; settings/entries: what to seed;
  * width/height: viewport (default 393×852, an iPhone 15); fullPage: capture the whole scroll;
  * act: runs after load, e.g. to open a sheet; check: a verification shot (other theme, language
- * or screen size) that is only taken with `--all` or by name.
+ * or screen size) that is only taken with `--all` or by name; scratch: written to a temporary
+ * folder instead of docs/, for the contact sheet only.
  */
 const SHOTS = [
   { name: 'home', hash: '#/' },
@@ -79,14 +85,37 @@ const SHOTS = [
   { name: 'timeline-dark', hash: '#/timeline', settings: DARK, check: true },
   { name: 'insights-dark', hash: '#/insights', settings: DARK, fullPage: true, check: true },
   { name: 'detail-dark', hash: '#/entry/seed-006', settings: DARK, check: true },
-  { name: 'home-zh', hash: '#/', settings: ZH },
-  { name: 'timeline-zh', hash: '#/timeline', settings: ZH, check: true },
-  { name: 'insights-zh', hash: '#/insights', settings: ZH, fullPage: true, check: true },
+  { name: 'timeline-zh', hash: '#/timeline', settings: ZH, entries: entriesZh, check: true },
+  { name: 'insights-zh', hash: '#/insights', settings: ZH, entries: entriesZh, fullPage: true, check: true },
   { name: 'home-375', hash: '#/', width: 375, height: 667, check: true },
   { name: 'home-430', hash: '#/', width: 430, height: 932, check: true },
   { name: 'insights-375', hash: '#/insights', width: 375, height: 667, fullPage: true, check: true },
   { name: 'home-ipad', hash: '#/', width: 768, height: 1024, check: true },
   { name: 'detail-ipad', hash: '#/entry/seed-006', width: 768, height: 1024, check: true },
+
+  // The same key screens in Simplified Chinese, with a journal written in Chinese.
+  ...[
+    { name: 'home', hash: '#/' },
+    { name: 'timeline', hash: '#/timeline' },
+    { name: 'detail', hash: '#/entry/seed-006' },
+    {
+      name: 'sheet',
+      hash: '#/timeline',
+      act: async (page) => {
+        await page.click('article button[aria-label="记录操作"]');
+      },
+    },
+    { name: 'insights-top', hash: '#/insights' },
+    { name: 'editor-top', hash: '#/entry/new?mood=tender' },
+    { name: 'lock', hash: '#/', settings: { lock: lockRecord('1234') } },
+    { name: 'home-dark', hash: '#/', settings: DARK },
+  ].map((shot) => ({
+    ...shot,
+    name: `zh-${shot.name}`,
+    settings: { ...ZH, ...shot.settings },
+    entries: entriesZh,
+    scratch: true,
+  })),
 ];
 
 // ── a tiny static server for dist/ and the screenshots folder ───────────────
@@ -101,11 +130,14 @@ const MIME = {
   '.json': 'application/json',
 };
 
+/** Where the images the contact sheets show are served from. */
+const MOUNTS = { '/__shots/': outDir, '/__scratch/': scratchDir };
+
 function serve(request, response) {
   const url = new URL(request.url ?? '/', 'http://localhost');
-  const isShot = url.pathname.startsWith('/__shots/');
-  const base = isShot ? outDir : dist;
-  const relative = normalize(decodeURIComponent(isShot ? url.pathname.slice('/__shots/'.length) : url.pathname));
+  const mount = Object.keys(MOUNTS).find((prefix) => url.pathname.startsWith(prefix));
+  const base = mount ? MOUNTS[mount] : dist;
+  const relative = normalize(decodeURIComponent(mount ? url.pathname.slice(mount.length) : url.pathname));
   let file = join(base, relative);
   if (!file.startsWith(base)) {
     response.writeHead(403).end();
@@ -206,11 +238,39 @@ async function shoot(shot) {
         await new Promise((done) => setTimeout(done, 400));
       }
     }
-    const path = join(outDir, `${shot.name}.png`);
+    // Scratch shots are kept only when asked for by name; otherwise they feed the contact sheet and go.
+    const keepInScratch = shot.scratch && wanted.length === 0;
+    const path = join(keepInScratch ? scratchDir : outDir, `${shot.name}.png`);
     await page.screenshot({ path });
-    console.log(`wrote ${shot.name}.png`);
+    console.log(`wrote ${keepInScratch ? '(scratch) ' : ''}${shot.name}.png`);
   } finally {
     await context.close();
+  }
+}
+
+/** Lays screenshots out in a grid on a pearl ground: `cells` are [image path on the server, caption]. */
+async function contactSheet(fileName, cells) {
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: 1760, height: 1900, deviceScaleFactor: 1 });
+    const figures = cells
+      .map(([image, label]) => `<figure><img src="${origin}/${image}.png" alt="${label}"><figcaption>${label}</figcaption></figure>`)
+      .join('');
+    await page.setContent(`<!doctype html>
+      <style>
+        body { margin: 0; padding: 48px; background: #EBE8F0; font: 600 22px -apple-system, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; color: #47465E; }
+        main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 40px; }
+        figure { margin: 0; display: grid; gap: 14px; justify-items: center; }
+        img { width: 100%; height: auto; border-radius: 34px; box-shadow: 0 18px 54px rgba(58, 46, 92, 0.18); }
+        figcaption { letter-spacing: 0.2px; }
+      </style><main>${figures}</main>`);
+    await page.waitForNetworkIdle();
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewport({ width: 1760, height, deviceScaleFactor: 1 });
+    await page.screenshot({ path: join(outDir, fileName), fullPage: true });
+    console.log(`wrote ${fileName}`);
+  } finally {
+    await page.close();
   }
 }
 
@@ -220,9 +280,9 @@ try {
   );
   for (const shot of selected) await shoot(shot);
 
-  // A contact sheet of the key screens, for the README and the pull request.
+  // Contact sheets of the key screens, for the README and the pull request.
   if (wanted.length === 0) {
-    const cells = [
+    await contactSheet('overview.png', [
       ['home', 'Home'],
       ['timeline', 'Timeline'],
       ['detail', 'Entry'],
@@ -231,30 +291,20 @@ try {
       ['editor-top', 'New Entry'],
       ['lock', 'App Lock'],
       ['home-dark', 'Dark'],
-    ];
-    const page = await browser.newPage();
-    await page.setViewport({ width: 1760, height: 1900, deviceScaleFactor: 1 });
-    const figures = cells
-      .map(
-        ([file, label]) =>
-          `<figure><img src="${origin}/__shots/${file}.png" alt="${label}"><figcaption>${label}</figcaption></figure>`,
-      )
-      .join('');
-    await page.setContent(`<!doctype html>
-      <style>
-        body { margin: 0; padding: 48px; background: #EBE8F0; font: 600 22px -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; color: #47465E; }
-        main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 40px; }
-        figure { margin: 0; display: grid; gap: 14px; justify-items: center; }
-        img { width: 100%; height: auto; border-radius: 34px; box-shadow: 0 18px 54px rgba(58, 46, 92, 0.18); }
-        figcaption { letter-spacing: 0.2px; }
-      </style><main>${figures}</main>`);
-    await page.waitForNetworkIdle();
-    const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    await page.setViewport({ width: 1760, height, deviceScaleFactor: 1 });
-    await page.screenshot({ path: join(outDir, 'overview.png'), fullPage: true });
-    console.log('wrote overview.png');
+    ].map(([file, label]) => [`__shots/${file}`, label]));
+    await contactSheet('overview-zh.png', [
+      ['home', '首页'],
+      ['timeline', '时间线'],
+      ['detail', '记录'],
+      ['sheet', '操作'],
+      ['insights-top', '洞察'],
+      ['editor-top', '新记录'],
+      ['lock', '应用锁'],
+      ['home-dark', '深色'],
+    ].map(([file, label]) => [`__scratch/zh-${file}`, label]));
   }
 } finally {
   await browser.close();
   server.close();
+  rmSync(scratchDir, { recursive: true, force: true });
 }
