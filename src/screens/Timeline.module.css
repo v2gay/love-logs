@@ -1,0 +1,37 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  height: var(--control-hit);
+  padding: 0 var(--sp-8) 0 var(--sp-14);
+  background: var(--card);
+  border-radius: var(--r-full);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-control);
+}
+
+.searchGlyph {
+  flex: none;
+  color: var(--grey);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  color: var(--ink);
+  font: var(--type-row-label);
+}
+
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The slot keeps the capsule from changing width when the clear button appears. */
+.clearSlot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--chip-circle);
+  height: var(--chip-circle);
+}

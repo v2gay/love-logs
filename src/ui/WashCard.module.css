@@ -1,0 +1,186 @@
+/* ── Summary wash card: the one coloured surface (§4) ─────────────────────── */
+
+.wash {
+  --h: var(--wash-h);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  /* A floor, not a fixed height: longer text or a bigger type size grows the card instead of clipping. */
+  min-height: var(--h);
+  padding: var(--sp-14) var(--sp-16) var(--sp-12);
+  color: var(--white);
+  background: var(--grad-wash);
+  border-radius: var(--r-card);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-wash);
+}
+
+.withStrip {
+  --h: var(--wash-h-strip);
+}
+
+/*
+ * Texture: four 1pt concentric rings (white at 10% → 5%) centred beyond the
+ * lower-right corner, plus a faint glow top-left. Subtle by design.
+ */
+.wash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --cx: calc(100% + var(--h) * 0.08);
+  --cy: calc(100% + var(--h) * 0.2);
+  --r1: calc(var(--h) * 0.6);
+  --r2: calc(var(--h) * 0.88);
+  --r3: calc(var(--h) * 1.14);
+  --r4: calc(var(--h) * 1.4);
+  background:
+    radial-gradient(circle at 0 0, var(--white-a10), transparent 62%),
+    radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r1) - 1.2px), var(--white-a10) calc(var(--r1) - 0.6px), var(--white-a10) var(--r1), transparent calc(var(--r1) + 0.6px)),
+    radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r2) - 1.2px), var(--white-a10) calc(var(--r2) - 0.6px), var(--white-a10) var(--r2), transparent calc(var(--r2) + 0.6px)),
+    radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r3) - 1.2px), var(--white-a05) calc(var(--r3) - 0.6px), var(--white-a05) var(--r3), transparent calc(var(--r3) + 0.6px)),
+    radial-gradient(circle at var(--cx) var(--cy), transparent calc(var(--r4) - 1.2px), var(--white-a05) calc(var(--r4) - 0.6px), var(--white-a05) var(--r4), transparent calc(var(--r4) + 0.6px));
+}
+
+.label,
+.main,
+.strip,
+.progress {
+  position: relative;
+}
+
+.label {
+  margin: 0;
+  font: var(--type-section-label);
+}
+
+.main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-12);
+}
+
+.figureRow {
+  display: flex;
+  align-items: flex-end;
+  /* The unit's last line shares the figure's baseline. */
+  align-items: last baseline;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+
+.figure {
+  color: var(--white);
+  font: var(--type-hero);
+  letter-spacing: var(--tracking-hero);
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-4);
+  font: var(--type-unit-strong);
+}
+
+.unitSoft {
+  color: var(--white-a78);
+  font: var(--type-unit-soft);
+}
+
+.sides {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 112px;
+  padding-bottom: var(--sp-4);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.sideFigure {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  font: var(--type-side-figure);
+  font-variant-numeric: tabular-nums;
+}
+
+.sideLabel {
+  color: var(--white-a78);
+  font: var(--type-side-label);
+}
+
+/* ── Optional bottom strip: seven 26pt discs over weekday letters ─────────── */
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  color: var(--white-a78);
+  font: var(--type-strip);
+}
+
+.dayCurrent {
+  color: var(--white);
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: var(--disc-strip);
+  height: var(--disc-strip);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1.2px var(--white-a40);
+}
+
+/* Recorded: a filled disc with a white check. */
+.discDone {
+  background: var(--white-a24);
+  box-shadow: none;
+  color: var(--white);
+}
+
+/* The current day: solid white with a mauve check. */
+.discToday {
+  background: var(--white);
+  box-shadow: none;
+  color: var(--wash-bottom);
+}
+
+/* The current day, nothing recorded yet: a solid white ring. */
+.discPending {
+  box-shadow: inset 0 0 0 1.5px var(--white);
+}
+
+/* ── Progress line: 6pt capsule, track white at 24% ───────────────────────── */
+
+.progress {
+  height: 6px;
+  margin-top: var(--sp-8);
+  overflow: hidden;
+  background: var(--white-a24);
+  border-radius: var(--r-full);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--white);
+  border-radius: var(--r-full);
+}

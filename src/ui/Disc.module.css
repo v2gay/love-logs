@@ -1,0 +1,20 @@
+/* A two-stop gradient disc or square that stands for a kind of thing (§2 swatches). */
+
+.disc {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--width, var(--size));
+  height: var(--size);
+  border-radius: var(--r-full);
+  color: var(--on-swatch);
+}
+
+.square {
+  border-radius: var(--radius, var(--r-square));
+  corner-shape: var(--corner-shape);
+}
+
+.pastel {
+  color: var(--on-swatch-pastel);
+}

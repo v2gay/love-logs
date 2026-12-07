@@ -1,0 +1,148 @@
+/* ── Screen: the pearl column ─────────────────────────────────────────────── */
+
+.screen {
+  position: relative;
+  /* Gives the halo blooms (z-index -1) a stacking context to sit beneath cards. */
+  isolation: isolate;
+  /* Halo blooms spill past the cards; they must not make the page scroll sideways. */
+  overflow-x: clip;
+  max-width: var(--col-max);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 var(--side)
+    calc(var(--tabbar-h) + var(--tabbar-bottom) + env(safe-area-inset-bottom, 0px) + var(--sp-24) + var(--sp-8));
+}
+
+/* Detail, editing and composing screens have no tab bar to clear. */
+.plain {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--sp-24) + var(--sp-16));
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+
+.feed {
+  gap: var(--feed-gap);
+}
+
+/* ── Top bar: no fill, no centred title; floating white circles (§4) ──────── */
+
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-10);
+  /* The ground runs under the status bar; controls sit 4pt below the safe area. */
+  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--sp-8)) + var(--sp-4));
+  margin-inline: calc(var(--side) * -1);
+  padding-inline: var(--side);
+  pointer-events: none;
+}
+
+.topBar > * {
+  pointer-events: auto;
+}
+
+.trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+}
+
+/* ── Titles ───────────────────────────────────────────────────────────────── */
+
+.titleBlock {
+  padding-top: var(--sp-14);
+  padding-bottom: var(--sp-16);
+}
+
+/* A root screen: no back circle, so a date or greeting line sits above the title. */
+.rootBlock {
+  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--sp-8)) + var(--sp-18));
+  padding-bottom: var(--sp-16);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-12);
+}
+
+.titleText {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin-bottom: var(--sp-4);
+  color: var(--grey);
+  font: var(--type-eyebrow);
+}
+
+.title {
+  color: var(--ink);
+  font: var(--type-title);
+  letter-spacing: var(--tracking-title);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin-top: var(--sp-4);
+  color: var(--grey);
+  font: var(--type-subtitle);
+}
+
+.titleAction {
+  flex: none;
+  /* Sits on the title's level, not on its baseline. */
+  margin-bottom: var(--sp-2);
+}
+
+/* ── Section label / group head / status line ─────────────────────────────── */
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--chip-circle-sm);
+  margin: var(--sp-12) var(--sp-6) calc(var(--sp-4) * -1);
+  color: var(--grey);
+  font: var(--type-section-label);
+}
+
+.sectionLabelText {
+  margin: 0;
+  font: inherit;
+}
+
+.sectionAction {
+  color: var(--grey);
+  font: var(--type-note);
+}
+
+.groupHead {
+  margin: var(--sp-10) var(--sp-6) calc(var(--sp-4) * -1);
+  color: var(--ink);
+  font: var(--type-group-head);
+}
+
+.statusLine {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  margin: var(--sp-8) var(--sp-6) 0;
+  color: var(--grey);
+  font: var(--type-note);
+}
+
+.sparkle {
+  flex: none;
+  color: var(--iris-pale);
+}

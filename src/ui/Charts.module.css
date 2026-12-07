@@ -1,0 +1,171 @@
+/* ── Capsule bar chart (§4 Data) ──────────────────────────────────────────── */
+
+.chart {
+  --plot: var(--chart-h);
+  --bar-w: 16px;
+}
+
+.chartTall {
+  --plot: var(--chart-h-tall);
+}
+
+/* Many slots: bars of 9pt at most. */
+.chartDense {
+  --bar-w: 8px;
+}
+
+.plot {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  align-items: end;
+  height: var(--plot);
+}
+
+.slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+}
+
+/* No axes, gridlines or value labels; bars are capsules with aligned bottoms. */
+.bar {
+  width: var(--bar-w);
+  height: max(5px, calc(var(--v) * 100%));
+  background: var(--c);
+  border-radius: var(--r-full);
+}
+
+/* Zero is a 5pt stub at 25% opacity. */
+.barZero {
+  height: 5px;
+  opacity: 0.25;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin-top: var(--sp-6);
+}
+
+.label {
+  color: var(--faint);
+  font: var(--type-micro);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.labelCurrent {
+  color: var(--ink);
+  font: var(--type-micro-strong);
+}
+
+/* Axis labels on a dense chart are left-aligned to their slot. */
+.labelAxis {
+  justify-self: start;
+  text-align: left;
+}
+
+/* ── Disc calendar / dot grid (§4 Data) ───────────────────────────────────── */
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: calc((var(--calendar-row-h) - var(--disc-today)) / 2 + var(--sp-2));
+}
+
+.weekday {
+  padding-bottom: var(--sp-6);
+  color: var(--faint);
+  font: var(--type-micro-strong);
+  text-align: center;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  height: var(--disc-today);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: var(--disc-today);
+  height: var(--disc-today);
+  border-radius: var(--r-full);
+}
+
+/* Today gets a 2pt iris ring at 27pt. */
+.markToday {
+  box-shadow: inset 0 0 0 2px var(--iris);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--dot-missed);
+  border-radius: var(--r-full);
+}
+
+/* Not recorded yet: today or a future day. */
+.outline {
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 0 0 1.2px var(--outline);
+}
+
+/* ── Progress on white: 6pt capsule, pale iris fill (§4 Data) ─────────────── */
+
+.progress {
+  height: 6px;
+  overflow: hidden;
+  background: var(--chip);
+  border-radius: var(--r-full);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--iris-pale);
+  border-radius: var(--r-full);
+}
+
+/* ── Rating hearts: filled in rose, empty as an outline ───────────────────── */
+
+.hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--outline);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.heart:active {
+  transform: scale(var(--press-scale));
+}
+
+.heartOn {
+  color: var(--hue-rose);
+}
+
+.heartsStatic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.heartsStatic > span {
+  display: grid;
+}
+
+.heartOff {
+  color: var(--outline);
+}

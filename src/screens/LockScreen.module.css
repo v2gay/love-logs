@@ -1,0 +1,6 @@
+.forgot {
+  min-height: var(--control-hit);
+  padding: 0 var(--sp-16);
+  color: var(--grey);
+  font: var(--type-note);
+}

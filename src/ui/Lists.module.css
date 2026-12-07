@@ -1,0 +1,174 @@
+/* ── List card: one base card holding all rows, no padding of its own (§4) ── */
+
+.list {
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--r-card);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-card);
+}
+
+.row {
+  position: relative;
+  /* Where the hairline starts: the label edge, or the card edge for fact rows. */
+  --inset: calc(var(--sp-14) + var(--row-glyph-slot) + var(--sp-12));
+}
+
+/* A hairline between rows, from the label edge to the card edge; none after the last. */
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--inset);
+  height: 1px;
+  background: var(--hairline);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  width: 100%;
+  min-height: var(--row-h);
+  padding: 0 var(--sp-14);
+  color: var(--ink);
+  text-align: left;
+}
+
+button.inner,
+a.inner {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-soft);
+}
+
+button.inner:active,
+a.inner:active {
+  background: var(--chip);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--row-glyph-slot);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-row-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.value {
+  flex: none;
+  max-width: 55%;
+  color: var(--grey);
+  font: var(--type-row-value);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  display: grid;
+  flex: none;
+  color: var(--faint);
+}
+
+.destructive .label {
+  color: var(--hue-rose);
+}
+
+/* ── Fact row: label → value, no glyph (§4) ───────────────────────────────── */
+
+.fact {
+  --inset: var(--sp-14);
+}
+
+.fact .inner {
+  min-height: var(--row-fact-h);
+}
+
+.fact .label {
+  font: var(--type-row-value);
+}
+
+.factValue {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex: none;
+  max-width: 60%;
+  color: var(--grey);
+  font: var(--type-row-value);
+  text-align: right;
+}
+
+.factValueText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Two-line row: records such as entries (§4) ───────────────────────────── */
+
+.twoLine {
+  --inset: calc(var(--sp-14) + var(--row-square) + var(--sp-12));
+}
+
+.twoLine .inner {
+  min-height: var(--row-two-line-h);
+}
+
+.twoText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.rowTitle {
+  color: var(--ink);
+  font: var(--type-row-title);
+}
+
+.rowMeta {
+  color: var(--grey);
+  font: var(--type-note-soft);
+}
+
+.rowTitle,
+.rowMeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trailing {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-2);
+}
+
+.trailingValue {
+  color: var(--ink);
+  font: var(--type-row-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.trailingSub {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--grey);
+  font: var(--type-note-soft);
+  font-variant-numeric: tabular-nums;
+}

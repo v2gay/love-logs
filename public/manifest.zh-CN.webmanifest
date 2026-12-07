@@ -1,0 +1,18 @@
+{
+  "lang": "zh-CN",
+  "name": "爱的记录",
+  "short_name": "爱的记录",
+  "description": "记录亲密时刻的私密日记，所有内容只保存在这台设备上。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F0F5",
+  "theme_color": "#F2F0F5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
